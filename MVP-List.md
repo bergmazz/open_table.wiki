@@ -11,11 +11,10 @@
 * Users can edit their own review
 * Users can delete their review
 
-## 3. Search restaurants- and update or delete if owned
-* Users can see all restaurants
-* Users can edit their own restaurant
-* Users can delete their restaurant
-* Users can submit a request to create a business page- restaurant creation as a bonus.
+## 3. Search restaurants- create or delete if owned
+* Any user can see all restaurants
+* Users can delete their own restaurant
+* Users can submit a request to create a business page.
 
 ## 4. Favorites
 * Users can add restaurants to their favorites list
