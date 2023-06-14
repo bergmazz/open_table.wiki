@@ -1,5 +1,5 @@
 # OpenTable Features
-##1. Reservation System
+## 1. Reservation System
 * Create a reservation with restaurant, time, date, and how many people attending
 * Be able to view created reservation
 * Update to change the date, time, and people attending for existing reservation
