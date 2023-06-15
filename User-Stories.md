@@ -2,16 +2,16 @@
 
 ## Sign up
 * As a new user(both unregistered and unauthorized), I want to be able to sign up for the website via a sign-up form that I can clearly access from the nav bar. 
-* When I'm on the /signup page:
-I would like to be able to enter my email, username, first name, last name, and password on a form- a modal.
-I would like the website to log me in upon successful completion of the sign-up form and no longer see user stories.
+### When I'm on the /signup page:
+* I would like to be able to enter my email, username, first name, last name, and password on a form- a modal.
+* I would like the website to log me in upon successful completion of the sign-up form and no longer see user stories.
 
-* When I enter invalid data on the sign-up form:
+### When I enter invalid data on the sign-up form:
 
-I would like validations I failed to pass to be displayed by each field, and not allow me to submit until all fields pass validation.
+* I would like validations I failed to pass to be displayed by each field, and not allow me to submit until all fields pass validation.
 
 ## Log in
-As a registered (but unauthorized) user, I want to be able to log in to the website via a log-in form.
+* As a registered (but unauthorized) user, I want to be able to log in to the website via a log-in form.
 
 ### When I'm on the /login page:
 * I would like to be able to enter my email and password on a clearly laid out form.
