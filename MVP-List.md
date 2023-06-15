@@ -19,4 +19,5 @@
 
 ## 4. Favorites
 * Logged in users can add restaurants to their favorites list
+* Logged in users can view their favorites list
 * Logged in users can delete restaurants from their favorites list
