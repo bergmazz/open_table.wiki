@@ -14,7 +14,7 @@
 * Logged in users can delete their upcoming reservations
 
 ## 3. Restaurant Reviews
-* Logged in users can create a review rating the restaurant after their reservation
+* Logged in users can create a review of the restaurant after reservation has expired
 * All users can read all reviews whether they're logged in or not
 * Logged in users can edit their reviews
 * Logged in users can delete their reviews
