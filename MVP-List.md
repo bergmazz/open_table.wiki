@@ -1,7 +1,7 @@
 # OpenTable Features
 
 ## 1. Users
-* Users can sign up, log in, and log out- a demo log in is available to try out the site.
+* Users can sign up, log in, and log out- a demo log in is also available to try out the site.
 * Users can't use certain features without logging in (like creating reservations and reviewing reststauraunts).
 * Logged in users have a different nav bar than logged out users.
 * Logged out users can browse most of the site, but functioning requiring log in page will redirect to. alogin when clicked.
