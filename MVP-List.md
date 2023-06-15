@@ -1,13 +1,13 @@
 # OpenTable Features
 
 ## 1. Reservation System
-* Logged in users can create a reservation with restaurant, time, date, and how many people attending
+* Logged in users can create a reservation specifying restaurant, time, date, and how many people attending
 * Both restaurants and users involved are able to view created reservations
 * Update to change the date, time, and people attending for an existing reservation
 * Delete reservation
 
 ## 2. Restaurant Reviews
-* Logged in users can create a review for the restaurant with rating after their reservation
+* Logged in users can create a review rating the restaurant after their reservation
 * All users can read all reviews 
 * Users can edit their reviews
 * Users can delete their reviews
