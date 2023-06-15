@@ -12,8 +12,8 @@
 * Users can edit their reviews
 * Users can delete their reviews
 
-## 3. Restaurants
-* All users can see all restaurants
+## 3. Create and Search Restaurants
+* All users can see all restaurants and query by location and/or cuisine
 * Users can submit a request to create a business page for a new restaurant
 * Users can delete their own restaurant
 
