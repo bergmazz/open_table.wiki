@@ -100,3 +100,45 @@
 * As a logged-in user, I want to be able to delete my reviews by clicking a "Delete" button associated with my review anywhere that the review appears.
   * When on the _"/restaurants/:id"_ page: 
     * I can click a "Delete" button to permanently delete a review I have posted.
+
+# Restaurants
+
+## Creating a Restaurant
+* Users can submit a request to create a business
+  * As a logged-in user, I want to be able to create a new restaurant.
+    * When on _"/create-restaurant"_ page:
+      * I can submit a request and fill out a form with details about the restaurant
+
+## View Restaurants
+* As a logged-in or logged-out user, I want to be able to view a list of all restaurants that are available for reservations.
+  * When on the _"/restaurants"_ page:
+    * I will see a list of all restaurants and browse available options.
+      * When I select a restaurant, I will navigate to _"/restaurants/:id"_ to view the specific details of that restaurant
+        * So I can view pictures, reviews, and contact information for the restaurant
+
+## Remove a Restaurant
+* As a logged-in user, I want to be able to delete an owned restaurant by clicking a "Delete" button on a page where I can manage my created restaurant.
+  * When on the _"/my-restaurant"_ page:
+    * I can click "Delete Restaurant" to permanently remove my restaurant.
+
+# Favorite Restaurant
+
+## Adding a Restaurant to saved list
+* As a logged-in user, I want to be able to add restaurants I enjoy to an easily accessible list by clicking a heart button on a page.
+  * When on _"/restaurants/:id"_ page:
+    * I can click "Save Restaurant" to add it to my favorites
+      * Clicking "Save Restaurant" changes the button's text to "Restaurant Saved" and adds the item to my favorite restaurants
+
+## Viewing saved restaurants
+* As a logged-in user, I want to be able to access my saved restaurants via a dropdown menu in the nav bar
+  * When on any page and logged-in:
+    * I can click on the profile icon from the nav bar, I will be able to see and click "my saved restaurants" from a dropdown to redirect to _"/my-saved"_
+  * When on _"/my-saved"_:
+    * I can see a list of restaurants that I have saved with a "Reserve Now" button next to each
+    * Clicking any restaurant's tile outside of the reserve button redirects to _"/restaurants/:id"_
+
+## Remove Restaurant from saved list
+* As a logged-in user, I want to be able to remove items from my saved restaurants on the restaurant's page as well as from _"/my-saved"_ page
+  * When on _"/restaurants/:id"_ page:
+    * I can click "Restaurant Saved" to remove it from favorites 
+      * Clicking "Restaurant Saved" changes the button's text to "Save Restaurant" and removes it from my saved restaurants list.
