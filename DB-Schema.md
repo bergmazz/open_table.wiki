@@ -26,9 +26,8 @@
 * Each restaurant can be favorited by many users.
 * Each user can have many favorite restaurants. 
 * Foreign Keys:
-
- "Favorites"."userId" references "Users"."id" <
- "Favorites"."restaurantId" references "Restaurants"."id" 
+ > "Favorites"."userId" references "Users"."id" 
+ > "Favorites"."restaurantId" references "Restaurants"."id" 
 
 # Restaurants
 
