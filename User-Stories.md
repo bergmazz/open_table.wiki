@@ -1,4 +1,4 @@
-# # Users
+# Users
 
 ## Sign up
 * As a new user(both unregistered and unauthorized), I want to be able to sign up for the website via a sign-up form that I can clearly access from the nav bar. 
