@@ -68,7 +68,7 @@
 
 ## Deleting Reservations
 * As a logged-in user with an existing reservation, I want to be able to delete my reservation by clicking a "Cancel Reservation" button.
-  * When on _"user/my-reservations"_:
+  * When on _"/user/my-reservations"_:
     * I can click "Cancel Reservation" to permanently delete a created reservation.
 * As a logged-in owner of a restaurant, I want to be able cancel reservations by clicking a "Cancel Reservation" button.
   * When on _"/my-restaurant/reservations"_:
