@@ -1,5 +1,5 @@
 
-**Users**
+##Users
 
 | Column          | Type          |
 | --------------- | ------------- |
@@ -11,20 +11,20 @@
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
-Users can have many favorite restuaraunts. 
-Users can own many restuaraunts. 
-Users can have many reservations. 
-Users can have many reviews. 
+*Users can have many favorite restaurants. 
+*Users can own many restaurants. 
+*Users can have many reservations. 
+*Users can have many reviews. 
 
-**Favorites**
+#Favorites
 
 | Column          | Type          |
 | --------------- | ------------- |
 | id              | integer [PK]  |
 | userId          | integer       |
 | restaurantId    | integer       |
-Users 
-Users can have many favorite restuaraunts. 
+*Restaurants can be favorited by many users.
+*Users can have many favorite restaurants. 
 
 **Restaurants**
 
@@ -45,6 +45,8 @@ Users can have many favorite restuaraunts.
 | closingHours    | varchar       |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
+*Users can own many restuaraunts. 
+*Users can have many reservations. 
 
 **Reservations**
 
