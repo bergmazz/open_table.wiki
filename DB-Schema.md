@@ -11,6 +11,11 @@
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
+Users can have many favorite restuaraunts. 
+Users can own many restuaraunts. 
+Users can have many reservations. 
+Users can have many reviews. 
+
 **Favorites**
 
 | Column          | Type          |
@@ -18,6 +23,8 @@
 | id              | integer [PK]  |
 | userId          | integer       |
 | restaurantId    | integer       |
+Users 
+Users can have many favorite restuaraunts. 
 
 **Restaurants**
 
