@@ -1,5 +1,5 @@
 
-![image](https://github.com/bergmazz/open_table/assets/106289871/73ed9706-f5cf-4a40-8bb4-b1a7dd905a81)
+![image](https://github.com/bergmazz/open_table/assets/106289871/0fb35790-b99d-4bfb-bec5-35c57a4e8d75)
 
 # Users
 | Column          | Type          |
