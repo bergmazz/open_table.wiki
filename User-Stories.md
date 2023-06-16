@@ -33,4 +33,44 @@
 ### While on any page of the site:
 * I can easily log out of my account from the navbar and be redirected to the homepage.
 
-**# Reservations**
+# Reservations
+
+## Create Reservation
+* As a logged-in user, I want to be able to create a new reservation.
+  * When I'm on the _"/new-reservation"_ page:
+    * I can make and submit a new reservation
+
+## View Reservations
+* As a logged-in user, I want to be able to view a selection of all my created reservations and remaining reservation times.
+  * When on _"/user/:id/reservations"_:
+    * I can view a list of all my upcoming reservations.
+  * When on _"/restaurant/:id"_:
+    * I can view a list of all remaining non-booked reservation times for that specific restaurant.
+  * When on the home page _"/"_:
+    * I can view the next three available reservation times on the individual restaurant cards featured.
+
+* As a logged-out user, I want to be able to view a selection of all remaining reservation times.
+  * When on _"/restaurant/:id"_:
+    * I can view a list of all remaining non-booked reservation times for that specific restaurant.
+  * When on the home page _"/"_:
+    * I can view the next three available reservation times on the individual restaurant cards
+* As a restaurant owner, I want to be able to view a selection of all booked reservations and remaining reservation times    
+  * When on _"/my-restaurant/reservations"_: 
+    * I can view all booked reservations.
+  * When on _"/my-restaurant"_:
+    * I can view all remaining reservation times for owned restaurant.
+
+## Updating Reservations
+* As a logged in user with an existing reservation, I want to be able to edit my reservation by clicking an Edit button associated with that reservation
+  * When on _"/user/:id/reservations"_:
+    * I can click on "Edit my reservation" and make changes to my existing reservation and update to a different date or time.   
+
+## Deleting Reservations
+* As a logged-in user with an existing reservation, I want to be able to delete my reservation by clicking a "Cancel Reservation" button.
+  * When on _"user/:id/reservations"_:
+    * I can click "Cancel Reservation" to permanently delete a created reservation.
+* As a logged-in owner of a restaurant, I want to be able cancel reservations by clicking a "Cancel Reservation" button.
+  * When on _"/my-restaurant/reservations"_:
+    * I can view and cancel a reservation made from other users
+      * In case the restaurant have the close early unexpectedly.         
+
