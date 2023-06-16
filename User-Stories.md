@@ -1,4 +1,4 @@
-# Users
+**# Users**
 
 ## Sign up
 * As a new user(both unregistered and unauthorized), I want to be able to sign up for the website via a sign-up form that I can clearly access from the nav bar. 
@@ -33,4 +33,4 @@
 ### While on any page of the site:
 * I can easily log out of my account from the navbar and be redirected to the homepage.
 
-# Reservations
+**# Reservations**
