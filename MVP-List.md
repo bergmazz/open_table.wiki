@@ -33,4 +33,4 @@
 * Logged in users can earn points for each reservations they make and complete
 * Logged in users can earn additional points for writing a review after their meal
 * Logged in users can view their current point balance on their profile page
-* Logged in users can use points to get discounts on future reservations
+* Logged in users can redeem points to get discounts on future reservations
