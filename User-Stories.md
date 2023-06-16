@@ -1,6 +1,6 @@
 # Users
 
-## Sign up
+_## Sign up_
 * As a new user(both unregistered and unauthorized), I want to be able to sign up for the website via a sign-up form that I can clearly access from the nav bar. 
 ### When I'm on the /signup page:
 * I would like to be able to enter my email, username, first name, last name, and password on a form- a modal.
