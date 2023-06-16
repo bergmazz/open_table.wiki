@@ -26,8 +26,8 @@
 * Each restaurant can be favorited by many users.
 * Each user can have many favorite restaurants. 
 * Foreign Keys:
- > "Favorites"."userId" references "Users"."id" 
- > "Favorites"."restaurantId" references "Restaurants"."id" 
+    - "Favorites"."userId" references "Users"."id" 
+    - "Favorites"."restaurantId" references "Restaurants"."id" 
 
 # Restaurants
 
@@ -52,7 +52,7 @@
 * Each restaurant is owned by one user. 
 * Each restaurant can have many reservations. 
 * Foreign Keys:
-"Restaurants"."userId" references "Users"."id"
+    - "Restaurants"."userId" references "Users"."id"
 
 ## Reservations
 
@@ -69,9 +69,9 @@
 * Each reservation belongs to one user. 
 * Each reservation is for one restaurant. 
 * Foreign Keys:
-- "Users"."id" < "Reservations"."userId"
+    - "Reservations"."userId" references "Users"."id"
 
-**Reviews**
+# Reviews
 
 | Column          | Type          |
 | --------------- | ------------- |
@@ -86,8 +86,8 @@
 * Each review belongs to one user. 
 * Each review is for one restaurant. 
 * Foreign Keys:
-"Reviews"."userId" references "Users"."id"  
-"Reviews"."restaurantId" references "Restaurants"."id"
+    - "Reviews"."userId" references "Users"."id"  
+    - "Reviews"."restaurantId" references "Restaurants"."id"
 
 
 
