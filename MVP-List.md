@@ -28,3 +28,9 @@
 * Logged in users can add restaurants to their favorites list
 * Logged in users can view their favorites list
 * Logged in users can delete restaurants from their favorites list
+
+## 6. Points for reservations and reviews
+* Logged in users can earn points for each reservations they make and complete
+* Logged in users can earn additional points for writing a review after their meal
+* Logged in users can view their current point balance on their profile page
+* Logged in users can use points to get discounts on future reservations
