@@ -1,4 +1,3 @@
-Certainly! Here's the information presented in Markdown tables:
 
 **Users**
 
@@ -37,6 +36,8 @@ Certainly! Here's the information presented in Markdown tables:
 | phoneNumber     | integer       |
 | openHours       | varchar       |
 | closingHours    | varchar       |
+| createdAt       | timestamp     |
+| updatedAt       | timestamp     |
 
 **Reservations**
 
@@ -47,6 +48,9 @@ Certainly! Here's the information presented in Markdown tables:
 | restaurantId    | integer       |
 | numberOfPeople  | integer       |
 | ReservationTime | DateTime      |
+| createdAt       | timestamp     |
+| updatedAt       | timestamp     |
+
 
 **Reviews**
 
@@ -58,6 +62,8 @@ Certainly! Here's the information presented in Markdown tables:
 | rating          | decimal       |
 | comment         | varchar       |
 | reviewDate      | Datetime      |
+| createdAt       | timestamp     |
+| updatedAt       | timestamp     |
 
 And here are the relationships between the tables:
 
