@@ -1,5 +1,5 @@
 
-##Users
+## Users
 
 | Column          | Type          |
 | --------------- | ------------- |
@@ -11,10 +11,10 @@
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
-*Users can have many favorite restaurants. 
-*Users can own many restaurants. 
-*Users can have many reservations. 
-*Users can have many reviews. 
+* Users can have many favorite restaurants. 
+* Users can own many restaurants. 
+* Users can have many reservations. 
+* Users can have many reviews. 
 
 #Favorites
 
@@ -23,8 +23,8 @@
 | id              | integer [PK]  |
 | userId          | integer       |
 | restaurantId    | integer       |
-*Restaurants can be favorited by many users.
-*Users can have many favorite restaurants. 
+* Restaurants can be favorited by many users.
+* Users can have many favorite restaurants. 
 
 **Restaurants**
 
@@ -45,10 +45,10 @@
 | closingHours    | varchar       |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
-*Users can own many restuaraunts. 
-*Users can have many reservations. 
+* Restaurants are owned by one user. 
+* Restaurants can have many reservations. 
 
-**Reservations**
+## Reservations
 
 | Column          | Type          |
 | --------------- | ------------- |
@@ -59,7 +59,8 @@
 | ReservationTime | DateTime      |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
-
+* Reservations belong to one user. 
+* Reservations are for one restauraunt. 
 
 **Reviews**
 
@@ -74,7 +75,6 @@
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
-And here are the relationships between the tables:
 
 - "Users"."id" < "Reservations"."userId"
 - "Users"."id" < "Reviews"."userId"
@@ -83,5 +83,3 @@ And here are the relationships between the tables:
 - "Users"."id" < "Restaurants"."userId"
 - "Users"."id" < "Favorites"."userId"
 - "Restaurants"."id" < "Favorites"."restaurantId"
-
-Please note that the relationships are not represented in the tables themselves, but as separate references.
