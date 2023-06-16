@@ -1,6 +1,5 @@
 
-## Users
-
+# Users
 | Column          | Type          |
 | --------------- | ------------- |
 | id              | integer [PK]  |
@@ -16,17 +15,22 @@
 * Users can have many reservations. 
 * Users can have many reviews. 
 
-#Favorites
+# Favorites
 
 | Column          | Type          |
 | --------------- | ------------- |
 | id              | integer [PK]  |
 | userId          | integer       |
 | restaurantId    | integer       |
-* Restaurants can be favorited by many users.
-* Users can have many favorite restaurants. 
 
-**Restaurants**
+* Each restaurant can be favorited by many users.
+* Each user can have many favorite restaurants. 
+* Foreign Keys:
+
+ "Favorites"."userId" references "Users"."id" <
+ "Favorites"."restaurantId" references "Restaurants"."id" 
+
+# Restaurants
 
 | Column          | Type          |
 | --------------- | ------------- |
@@ -45,8 +49,11 @@
 | closingHours    | varchar       |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
-* Restaurants are owned by one user. 
-* Restaurants can have many reservations. 
+
+* Each restaurant is owned by one user. 
+* Each restaurant can have many reservations. 
+* Foreign Keys:
+"Restaurants"."userId" references "Users"."id"
 
 ## Reservations
 
@@ -59,8 +66,11 @@
 | ReservationTime | DateTime      |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
-* Reservations belong to one user. 
-* Reservations are for one restauraunt. 
+
+* Each reservation belongs to one user. 
+* Each reservation is for one restaurant. 
+* Foreign Keys:
+- "Users"."id" < "Reservations"."userId"
 
 **Reviews**
 
@@ -74,12 +84,11 @@
 | reviewDate      | Datetime      |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
+* Each review belongs to one user. 
+* Each review is for one restaurant. 
+* Foreign Keys:
+"Reviews"."userId" references "Users"."id"  
+"Reviews"."restaurantId" references "Restaurants"."id"
 
 
-- "Users"."id" < "Reservations"."userId"
-- "Users"."id" < "Reviews"."userId"
-- "Restaurants"."id" < "Reviews"."restaurantId"
-- "Restaurants"."id" < "Reservations"."restaurantId"
-- "Users"."id" < "Restaurants"."userId"
-- "Users"."id" < "Favorites"."userId"
-- "Restaurants"."id" < "Favorites"."restaurantId"
+
