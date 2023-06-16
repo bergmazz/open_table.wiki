@@ -4,7 +4,7 @@
 # Users
 | Column          | Type          |
 | --------------- | ------------- |
-| id              | integer [PK]  |
+| id              | integer       |
 | firstName       | varchar       |
 | lastName        | varchar       |
 | email           | varchar unique|
@@ -21,7 +21,7 @@
 
 | Column          | Type          |
 | --------------- | ------------- |
-| id              | integer [PK]  |
+| id              | integer       |
 | userId          | integer       |
 | restaurantId    | integer       |
 
@@ -35,7 +35,7 @@
 
 | Column          | Type          |
 | --------------- | ------------- |
-| id              | integer [PK]  |
+| id              | integer       |
 | userId          | integer       |
 | email           | varchar unique|
 | address         | varchar       |
@@ -60,7 +60,7 @@
 
 | Column          | Type          |
 | --------------- | ------------- |
-| id              | integer [PK]  |
+| id              | integer       |
 | userId          | integer       |
 | restaurantId    | integer       |
 | numberOfPeople  | integer       |
@@ -77,7 +77,7 @@
 
 | Column          | Type          |
 | --------------- | ------------- |
-| id              | integer [PK]  |
+| id              | integer       |
 | userId          | integer       |
 | restaurantId    | integer       |
 | rating          | decimal       |
