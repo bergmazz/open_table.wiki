@@ -43,7 +43,7 @@
 
 ## View Reservations
 * As a logged-in user, I want to be able to view a selection of all my created reservations and remaining reservation times.
-  * When on _"/user/:id/reservations"_:
+  * When on _"/user/my-reservations"_:
     * I can view a list of all my upcoming reservations.
   * When on _"/restaurants/:id"_:
     * I can view a list of all remaining non-booked reservation times for that specific restaurant.
@@ -63,12 +63,12 @@
 
 ## Updating Reservations
 * As a logged in user with an existing reservation, I want to be able to edit my reservation by clicking an Edit button associated with that reservation
-  * When on _"/user/:id/reservations"_:
+  * When on _"/user/my-reservations"_:
     * I can click on "Edit my reservation" and make changes to my existing reservation and update to a different date or time.   
 
 ## Deleting Reservations
 * As a logged-in user with an existing reservation, I want to be able to delete my reservation by clicking a "Cancel Reservation" button.
-  * When on _"user/:id/reservations"_:
+  * When on _"user/my-reservations"_:
     * I can click "Cancel Reservation" to permanently delete a created reservation.
 * As a logged-in owner of a restaurant, I want to be able cancel reservations by clicking a "Cancel Reservation" button.
   * When on _"/my-restaurant/reservations"_:
