@@ -35,7 +35,7 @@
 
 # Reservations
 
-## Create Reservation
+## Create a Reservation
 * As a logged-in user, I want to be able to create a new reservation.
   * When I'm on the _"/new-reservation"_ page:
     * I can make and submit a new reservation
@@ -44,7 +44,7 @@
 * As a logged-in user, I want to be able to view a selection of all my created reservations and remaining reservation times.
   * When on _"/user/:id/reservations"_:
     * I can view a list of all my upcoming reservations.
-  * When on _"/restaurant/:id"_:
+  * When on _"/restaurants/:id"_:
     * I can view a list of all remaining non-booked reservation times for that specific restaurant.
   * When on the home page _"/"_:
     * I can view the next three available reservation times on the individual restaurant cards featured.
@@ -74,3 +74,27 @@
     * I can view and cancel a reservation made from other users
       * In case the restaurant have the close early unexpectedly.         
 
+# Restaurant Reviews
+
+## Create a Review
+* As a logged-in user, I want to be able to create a review for a restaurant (as long as I'm not the owner of the restaurant and I have not left a review for this restaurant already).
+  * When on the _"/restaurants/:id"_ page:
+    * I can write and submit a review
+      * So that I can share my thoughts about my experience at the restaurant.
+
+## Viewing Reviews
+* As a logged-in or logged-out user, I want to be able to view a selection of the restaurant's  most recent reviews
+  * When on the _"/restaurants/:id"_ page:
+    * I can view the ten most recently posted review for that restaurant.
+      * So that I can read review myself and others have left.
+
+## Updating Reviews
+* As a logged-in user, I want to be able to edit my reviews by clicking the Edit button associated with the review.
+  * When on the _"/restaurants/:id"_ page:
+    * I can click an "Edit" button to make permanent changes to only the reviews I have posted.
+      * So that I can fix any errors I make in my reviews or if I have changed my opinion about the restaurant.
+
+## Deleting Reviews
+* As a logged-in user, I want to be able to delete my reviews by clicking a "Delete" button associated with my review anywhere that the review appears.
+  * When on the _"/restaurants/:id"_ page: 
+    * I can click a "Delete" button to permanently delete a review I have posted.
