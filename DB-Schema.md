@@ -1,4 +1,6 @@
 
+![image](https://github.com/bergmazz/open_table/assets/106289871/73ed9706-f5cf-4a40-8bb4-b1a7dd905a81)
+
 # Users
 | Column          | Type          |
 | --------------- | ------------- |
