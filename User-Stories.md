@@ -32,3 +32,5 @@
 
 ### While on any page of the site:
 * I can easily log out of my account from the navbar and be redirected to the homepage.
+
+# Reservations
