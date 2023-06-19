@@ -53,7 +53,7 @@
 | restaurantId    | integer       |
 | numberOfPeople  | integer       |
 | reservationTime | DateTime      |
-| status          | varchar      |
+| status          | boolean     |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
@@ -72,7 +72,7 @@
 | rating          | integer       |
 | comment         | text          |
 | reviewImage     | url           |
-| reviewDate      | Datetime      |
+| createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 * Each review belongs to one user. 
 * Each review is for one restaurant. 
