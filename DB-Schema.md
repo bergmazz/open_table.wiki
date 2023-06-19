@@ -56,6 +56,7 @@
 | numberOfPeople  | integer       |
 | reservationTime | DateTime      |
 | status          | varchar     |
+| notes           | varchar     |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
