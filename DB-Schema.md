@@ -17,26 +17,14 @@
 * Users can have many reservations. 
 * Users can have many reviews. 
 
-# Favorites
-
-| Column          | Type          |
-| --------------- | ------------- |
-| id              | integer       |
-| userId          | integer       |
-| restaurantId    | integer       |
-
-* Each restaurant can be favorited by many users.
-* Each user can have many favorite restaurants. 
-* Foreign Keys:
-    - "Favorites"."userId" references "Users"."id" 
-    - "Favorites"."restaurantId" references "Restaurants"."id" 
-
 # Restaurants
 
 | Column          | Type          |
 | --------------- | ------------- |
 | id              | integer       |
 | userId          | integer       |
+| restaurantName  | varchar       |
+| coverImage      | url           |
 | email           | varchar unique|
 | address         | varchar       |
 | city            | varchar       |
@@ -64,7 +52,8 @@
 | userId          | integer       |
 | restaurantId    | integer       |
 | numberOfPeople  | integer       |
-| ReservationTime | DateTime      |
+| reservationTime | DateTime      |
+| status          | varchar      |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
@@ -80,10 +69,10 @@
 | id              | integer       |
 | userId          | integer       |
 | restaurantId    | integer       |
-| rating          | decimal       |
-| comment         | varchar       |
+| rating          | integer       |
+| comment         | text          |
+| reviewImage     | url           |
 | reviewDate      | Datetime      |
-| createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 * Each review belongs to one user. 
 * Each review is for one restaurant. 
@@ -91,5 +80,17 @@
     - "Reviews"."userId" references "Users"."id"  
     - "Reviews"."restaurantId" references "Restaurants"."id"
 
+# Favorites
 
+| Column          | Type          |
+| --------------- | ------------- |
+| id              | integer       |
+| userId          | integer       |
+| restaurantId    | integer       |
+
+* Each restaurant can be favorited by many users.
+* Each user can have many favorite restaurants. 
+* Foreign Keys:
+    - "Favorites"."userId" references "Users"."id" 
+    - "Favorites"."restaurantId" references "Restaurants"."id" 
 
