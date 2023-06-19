@@ -1,5 +1,5 @@
 
-![image](https://github.com/bergmazz/open_table/assets/106289871/0fb35790-b99d-4bfb-bec5-35c57a4e8d75)
+![image](https://github.com/bergmazz/open_table/assets/106289871/4763ed51-9484-4e3c-ab1c-fb6d80095b7a)
 
 # Users
 | Column          | Type          |
@@ -8,6 +8,7 @@
 | firstName       | varchar       |
 | lastName        | varchar       |
 | email           | varchar unique|
+| phoneNumber     | integer       |
 | hashedPassword  | varchar       |
 | owner           | boolean       |
 | createdAt       | timestamp     |
@@ -54,7 +55,7 @@
 | restaurantId    | integer       |
 | numberOfPeople  | integer       |
 | reservationTime | DateTime      |
-| status          | boolean     |
+| status          | varchar     |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
