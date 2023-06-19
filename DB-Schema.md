@@ -9,6 +9,7 @@
 | lastName        | varchar       |
 | email           | varchar unique|
 | hashedPassword  | varchar       |
+| owner           | boolean       |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
