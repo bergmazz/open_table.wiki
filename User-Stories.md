@@ -39,7 +39,7 @@
 
 ## Create a Reservation
 * As a logged-in user, I want to be able to create a new reservation.
-  * When I'm on the _"/restaurant/:id/reservation"_ page:
+  * When I'm on the _"/restaurants/:id/reservation"_ page:
     * When on the home page or restaurant page, I can click on the available times to open a modal to create a reservation for the restaurant.
       * When the modal is open, I have to input the reservation date, time, and the number of guests attending. Notes are optional.
 
@@ -47,13 +47,13 @@
 * As a logged-in user, I want to be able to view a selection of all my created reservations and remaining reservation times.
   * When on _"/user/reservations"_:
     * I can view a list of all my upcoming reservations.
-  * When on _"/restaurant/:id"_:
+  * When on _"/restaurants/:id"_:
     * I can view a list of all remaining non-booked reservation times for that specific restaurant.
   * When on the home page _"/"_:
     * I can view the next three available reservation times on the individual restaurant cards featured.
 
 * As a logged-out user, I want to be able to view a selection of all remaining reservation times.
-  * When on _"/restaurant/:id"_:
+  * When on _"/restaurants/:id"_:
     * I can view a list of all remaining non-booked reservation times for that specific restaurant.
   * When on the home page _"/"_:
     * I can view the next three available reservation times on the individual restaurant cards
@@ -80,25 +80,25 @@
 
 ## Create a Review
 * As a logged-in user, I want to be able to create a review for a restaurant after the reservation time has expired (as long as I'm not the owner of the restaurant and I have not left a review for this restaurant already).
-  * When on the _"/restaurant/:id"_ page:
+  * When on the _"/restaurants/:id"_ page:
     * I can write and submit a review
       * So that I can share my thoughts about my experience at the restaurant.
 
 ## Viewing Reviews
 * As a logged-in or logged-out user, I want to be able to view a selection of the restaurant's most recent reviews
-  * When on the _"/restaurant/:id"_ page:
+  * When on the _"/restaurants/:id"_ page:
     * I can view the ten most recently posted reviews for that restaurant.
       * So that I can read the reviews myself and others have left.
 
 ## Updating Reviews
 * As a logged-in user, I want to be able to edit my reviews by clicking the Edit button associated with the review.
-  * When on the _"/restaurant/:id"_ page:
+  * When on the _"/restaurants/:id"_ page:
     * I can click an "Edit" button to make permanent changes to only the reviews I have posted.
       * So that I can fix any errors I make in my reviews or if I have changed my opinion about the restaurant.
 
 ## Deleting Reviews
 * As a logged-in user, I want to be able to delete my reviews by clicking a "Delete" button associated with my review.
-  * When on the _"/restaurant/:id"_ page: 
+  * When on the _"/restaurants/:id"_ page: 
     * I can click a "Delete" button to permanently delete a review I have posted.
 
 # Restaurants
@@ -106,12 +106,12 @@
 ## Creating a Restaurant
 * Users can submit a request to create a business
   * As a logged-in user, I want to be able to create a new restaurant.
-    * When on _"/restaurant/new"_ page:
+    * When on _"/restaurants/new"_ page:
       * I can submit a request and fill out a form with details about the restaurant
 
 ## View Restaurants
 * As a logged-in or logged-out user, I want to be able to view a list of all restaurants that are available for reservations.
-  * When on the _"/restaurant/all"_ page:
+  * When on the _"/restaurants"_ page:
     * I will see a list of all restaurants and browse available options.
       * When I select a restaurant, I will navigate to _"/restaurant/:id"_ to view the specific details of that restaurant
         * So I can view pictures, reviews, and contact information for the restaurant
@@ -125,7 +125,7 @@
 
 ## Adding a Restaurant to your favorite list
 * As a logged-in user, I want to be able to add restaurants I enjoy to an easily accessible list by clicking a heart button on a page.
-  * When on _"/restaurant/:id"_ page:
+  * When on _"/restaurants/:id"_ page:
     * I can click "Favorite Restaurant" to add it to my favorites list
       * Clicking "Favorite Restaurant" changes the button's text to "Restaurant Saved" and adds the item to my favorite list.
 
@@ -140,6 +140,6 @@
 
 ## Remove Restaurant from saved list
 * As a logged-in user, I want to be able to remove items from my saved restaurants on the restaurant's page as well as from _"/user/favorites"_ page
-  * When on _"/restaurant/:id"_ page:
+  * When on _"/restaurants/:id"_ page:
     * I can click "Restaurant Saved" to remove it from favorites 
       * Clicking "Restaurant Saved" changes the button's text to "Favorite Restaurant" and removes it from my favorite restaurant's list.
