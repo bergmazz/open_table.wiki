@@ -40,7 +40,8 @@
 ## Create a Reservation
 * As a logged-in user, I want to be able to create a new reservation.
   * When I'm on the _"/restaurant/:id/reservation"_ page:
-    * When on the home page or restaurant page, I can click on the available times to redirect to create a reservation for the restaurant clicked.
+    * When on the home page or restaurant page, I can click on the available times to open a modal to create a reservation for the restaurant.
+      * When the modal is open, I have to input the reservation date, time, and the number of guests attending. Notes are optional.
 
 ## View Reservations
 * As a logged-in user, I want to be able to view a selection of all my created reservations and remaining reservation times.
