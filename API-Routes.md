@@ -5,8 +5,8 @@
     * Error Response: Require authentication
         * Status Code: 401
         * Headers:
-            Content-Type: application/json
-            Body:
+            * Content-Type: application/json
+            * Body:
  ```json
 {
   "message": "Authentication required",
