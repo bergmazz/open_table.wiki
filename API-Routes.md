@@ -1,6 +1,6 @@
 # Users
 ## All endpoints that require **authentication**
-* All endpoints that require a current user to be logged in.
+All endpoints that require a current user to be logged in.
 * Request: endpoints that require authentication
     * Error Response: Require authentication
         * Status Code: 401
@@ -14,29 +14,30 @@
 }
 ```
 ## All endpoints that require proper **authorization**
-* All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
+ All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
 * Request: endpoints that require proper authorization
-Error Response: Require proper authorization
-Status Code: 403
-Headers:
-Content-Type: application/json
-Body:
+    * Error Response: Require proper authorization
+        * Status Code: 403
+        * Headers:
+            * Content-Type: application/json
+            * Body:
 {
   "message": "Forbidden",
   "statusCode": 403
 }
-Get the Current User
-Returns the information about the current user that is logged in.
-Require Authentication: true
-Request
-Method: GET
-URL: /api/users/<int:id>
-Body: none
-Successful Response
-Status Code: 200
-Headers:
-Content-Type: application/json
-Body:
+## Get the Current User
+ Returns the information about the current user that is logged in.
+* Require Authentication: true
+* Request
+    * Method: GET
+    * URL: /api/users/<int:id>
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+            * Content-Type: application/json
+            * Body:
+ ```json
 {
   "user": {
     "id": 1,
@@ -47,20 +48,24 @@ Body:
     "phoneNumber”: "111-111-1111"
   }
 }
-Log In a User
+```
+## Log In a User
 Logs in a current user with valid credentials and returns the current user's information.
-Require Authentication: false
-Request
-Method: POST
-URL: /api/auth/login
-Headers:
-Content-Type: application/json
-Body:
+* Require Authentication: false
+* Request
+    * Method: POST
+    * URL: /api/auth/login
+    * Headers:
+            * Content-Type: application/json
+            * Body:
+```json
 {
   "email": "john.smith@gmail.com",
   "password": "secret password"
 }
-Successful Response
+```
+
+* Successful Response
 Status Code: 200
 Headers:
 Content-Type: application/json
