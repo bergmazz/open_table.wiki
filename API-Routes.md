@@ -476,9 +476,9 @@ Deletes an existing restaurant.
 
 
 
-## Reservations
+# Reservations
 
-### Get all of the Current User's Reservations
+## Get all of the Current User's Reservations
 
 Return all the reservations that the current user has made.
 
@@ -527,7 +527,7 @@ Return all the reservations that the current user has made.
     }
     ```
 
-### Get all Reservations for a Restaurant based on the Restaurant's id
+## Get all Reservations for a Restaurant based on the Restaurant's id
 
 Return all the reservations for a restaurant specified by id.
 
@@ -604,7 +604,7 @@ Return all the reservations for a restaurant specified by id.
     }
     ```
 
-### Create a Reservation from a Restaurant based on the Restaurant's id
+## Create a Reservation from a Restaurant based on the Restaurant's id
 
 Create and return a new reservation from a restaurant specified by id.
 
@@ -618,10 +618,10 @@ Create and return a new reservation from a restaurant specified by id.
 
     ```json
      {
-“numberOfPeople”: 3
-“notes”: “this is my birthday, please sing”
+  	 “numberOfPeople”: 3,
+  	 “notes”: “this is my birthday, please sing”,
   	 "reservationTime": "2021-11-19 20:30:00",
-        }
+      }
 
     ```
 
@@ -637,12 +637,11 @@ Create and return a new reservation from a restaurant specified by id.
           "restaurantId": 1,
           "userId": 2,
           “numberOfPeople”: 3,
- "reservationTime": "2021-11-19 20:30:00",
-  	“status”: “confirmed”,
-	“notes”: “this is my birthday, please sing”,
+          "reservationTime": "2021-11-19 20:30:00",
+          “status”: “confirmed”,
+          “notes”: “this is my birthday, please sing”,
           "createdAt": "2021-11-19 20:30:36",
           "updatedAt": "2021-11-19 20:30:36"
-
     }
     ```
 
@@ -683,7 +682,7 @@ Create and return a new reservation from a restaurant specified by id.
 
     ```json
     {
-      "message": "Sorry, this restaurant is already booked to capacity  for the specified time- try a later time or another date.",
+      "message": "Sorry, this restaurant is already booked to capacity for the specified time- try a later time or date.",
       "statusCode": 403,
       "errors": {
         "reservationTime": "This  choice conflicts with existing reservations",
@@ -703,13 +702,13 @@ Create and return a new reservation from a restaurant specified by id.
       "message": "Oops! Looks like you already made a reservation here at this time.",
       "statusCode": 403,
       "errors": {
-        "reservationTime": "This  choice conflicts with existing reservations",
-        “numberOfPeople” : “This restaurant does not have enough seats at that time”
+        "reservationTime": "You have a reservation at this time",
+        “userId” : “You have a reservation at this time”,
       }
     }
     ```
 
-### Edit a Reservation
+## Edit a Reservation
 
 Update and return an existing reservation.
 
@@ -724,8 +723,8 @@ Update and return an existing reservation.
 
     ```json
     {
-   “numberOfPeople”: 4,
-“notes”: “this is my friend’s birthday, please don’t sing”
+  	 “numberOfPeople”: 4,
+  	 “notes”: “this is my friend’s birthday, please don’t sing”
   	 "reservationTime": "2021-11-19 20:00:00",
     }
     ```
@@ -738,12 +737,12 @@ Update and return an existing reservation.
 
     ```json
     {
-    "id": 1,
+          "id": 1,
           "restaurantId": 1,
           "userId": 2,
-  	 “numberOfPeople”: 4,
-“notes”: “this is my friend’s birthday, please don’t sing”
-  	 "reservationTime": "2021-11-19 20:00:00",
+          “numberOfPeople”: 4,
+          “notes”: “this is my friend’s birthday, please don’t sing”
+          "reservationTime": "2021-11-19 20:00:00",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
     }
@@ -784,16 +783,16 @@ Update and return an existing reservation.
 
     ```json
     {
-      "message": "Sorry, this restaurant is already booked to capacity  for the specified time- try a later time or another date.",
+      "message": "Sorry, this restaurant is already booked to capacity  for the specified time- try a later time or date.",
       "statusCode": 403,
          "errors": {
-        "reservationTime": "This choice conflicts with existing reservations",
-        “numberOfPeople” : “This restaurant does not have enough seats at that time”
+            "reservationTime": "This choice conflicts with existing reservations",
+            “numberOfPeople” : “This restaurant does not have enough seats at that time”
       }
     }
     ```
 
-### Delete a Reservation
+## Delete a Reservation
 
 Delete an existing reservation.
 
@@ -845,176 +844,184 @@ Delete an existing reservation.
     ```
 
 
-Favorites:
+#Favorites
 
 ## Add to Favorites
 Adds a restaurant to the user’s list of favorite restaurants
 
-Require Authentication: True
-Require proper authorization: User must be logged in to like and save a restaurant
-Request
-Method: POST
-URL: /api/user/:userId/favorites
-Headers:
-Content-Type: application/json
-Body:
-{
-restaurantId: 1
-}
-Successful Response
-Status Code: 200
-Headers: 
-Content-type: application/json
-Body:
+* Require Authentication: True
+* Require proper authorization: User must be logged in to like and save a restaurant
+* Request
+  * Method: POST
+  * URL: /api/user/:userId/favorites
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+```json
+   {
+     restaurantId: 1
+   }
+* Successful Response
+  * Status Code: 200
+  * Headers: 
+    * Content-type: application/json
+  * Body:
+```json
 {
 id: 1
 userId: 1
 restaurantId: 1
 }
-Error Response: The user or restaurant with the provided ID does not exist
-Status Code: 404
-Headers:
-Content-Type: application/json
-Body:
-{
-“Message”: “Restaurant not found”,
-“statusCode”: 404
-}
-Error Response: The restaurant is already in the user’s list of favorites
-Status Code: 409
-Headers:
-Content-Type: application/json
-Body:
-{
-“Message”: “Restarant already exists in user’s list of favorites”
-“statusCode”: 409
-}
+```
+* Error Response: The user or restaurant with the provided ID does not exist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+```json
+  {
+    “Message”: “Restaurant not found”,
+    “statusCode”: 404
+  }
+```
+* Error Response: The restaurant is already in the user’s list of favorites
+  * Status Code: 409
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+```json
+ {
+    “Message”: “Restarant already exists in user’s list of favorites”
+    “statusCode”: 409
+  }
 
 ## Get User’s Favorites 
 Returns a list of the user’s favorite restaurants
-Require Authentication: True
-Request
-Method: GET
-URL: /api/users/:userId/favorites
-Body: none
-Successful Response
-Status Code: 200
-Headers:
-Content-Type: application/json
-Body: ((((IDK GUYS THIS MIGHT BE WRONG SYNTAX)))
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: /api/users/:userId/favorites
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+```json
 {
-1:{
-“userId”: 1,
-“restaurantId”: 1
-},
-2: {
-“userId”: 1,
-“restaurantId”: 2
+“Favorites”: {
+  “id” : 1,
+  “userId”: 1,
+  “restaurantId”: 1,
+  "restaurant" : {
+    "restaurantName": Fleming’s Steakhouse,
+    "city": Los Angeles,
+    "state": California
+     }
+  },
+  {
+  “id”: 2,
+  “userId”: 1,
+  “restaurantId”: 2,
+  "restaurant": { 
+    "restaurantName": Chilis,
+    "city": Denver,
+    "state": Colorado
+    }
+   }
 }
-}
-Error Response: An existing user with the provided “User ID” was not found
-Status Code: 404
-Headers:
-Content-Type: application/json
-Body:
-{
-“Message”: “User cound not be found”,
-“statusCode”: 404
-}
-
+```
+* Error Response: An existing user with the provided “User ID” was not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+```json
+ {
+  “Message”: “User cound not be found”,
+  “statusCode”: 404
+ }
+```
 ## Remove from Favorites
 Removes a restaurant from the user’s list of favorite restaurants
-Require Authentication: True
-Request
-Method: DELETE
-URL: /api/user/:userId/favorites/
-Body: 
-{“id”: 1}
-Successful Response
-Status Code: 200
-Headers:
-Content-Type: application/json
-Body:
+* Require Authentication: True
+* Request
+  * Method: DELETE
+  * URL: /api/user/:userId/favorites/
+  * Body: 
+  ```json
+   {“id”: 1}
+  ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+```json
 {
-“Message”: “Successfully removed”,
-“statusCode”: 200
+  “Message”: “Successfully removed”,
+  “statusCode”: 200
 }
-Error Response: restaurant with provided ID does not exist
-Status Code: 404
-Headers:
-Content-Type: application/json
-Body:
+```
+* Error Response: restaurant with provided ID does not exist
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+```json
 {
-“Message”:”Restaurant couldn’t be found”,
-“statusCode”: 404
+  “Message”:”Restaurant couldn’t be found”,
+  “statusCode”: 404
 }
 
 
 
-Reviews:
+# Reviews:
 ## Get all Reviews by Restaurants Id
 Returns all the reviews that belong to a restaurant specified by id
-Require Authentication: True
-Request
-Method: GET
-URL: /api/restaurants/:restaurantId/reviews
-Body: none
-Successful Response
-Status Code: 200
-Headers:
-\Content-Type: application/json
-Body:
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: /api/restaurants/:restaurantId/reviews
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+```json
 {
-“Reviews”: [
-{
-“Id”: 1,
-“userId”: 1,
-“restaurantId”: 1,
-“rating”: 5,
-“comment”: “The food was amazing!”,
-“reviewImage”: “image url”,
-“createdAt”: “2021-11-19 20:39:36”,
-“updatedAt”: “2021-11-19 20:39:36”,
-“User”: {
-“id”: 1,
-“firstName”: “John”,
-“lastName”: “Smith”
-},
-},
-]}
-Error Response: Couldn’t find a Restaurant with the specified id
-Status Code: 404
-Headers:
-Content-Type: application/json
-Body:
-{
+  “Reviews”: [{
+    “Id”: 1,
+    “userId”: 1,
+    “restaurantId”: 1,
+    “rating”: 5,
+    “comment”: “The food was amazing!”,
+    “reviewImage”: “image url”,
+    “createdAt”: “2021-11-19 20:39:36”,
+    “updatedAt”: “2021-11-19 20:39:36”,
+    “User”: {
+       “id”: 1,
+       “firstName”: “John”,
+       “lastName”: “Smith”
+      },
+    }]
 }
+```
 
+* Error Response: Couldn’t find a Restaurant with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
 
-Error Response: Couldn’t find a Restaurant with the specified id
-Status Code: 404
-Headers:
-Content-Type: application/json
-Body:
-“Message”: “Restaurant couldn’t be found”<
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+* Error Response: Couldn’t find a Restaurant with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+```json
+{“Message”: “Restaurant couldn’t be found”}
 
 
 {
