@@ -934,7 +934,134 @@ Body:
 
 
 Reviews:
-## Create a review
-Allows a user to create a review for a restaurant
+## Get all Reviews by Restaurants Id
+Returns all the reviews that belong to a restaurant specified by id
+Require Authentication: True
+Request
+Method: GET
+URL: /api/restaurants/:restaurantId/reviews
+Body: none
+Successful Response
+Status Code: 200
+Headers:
+\Content-Type: application/json
+Body:
+{
+“Reviews”: [
+{
+“Id”: 1,
+“userId”: 1,
+“restaurantId”: 1,
+“rating”: 5,
+“comment”: “The food was amazing!”,
+“reviewImage”: “image url”,
+“createdAt”: “2021-11-19 20:39:36”,
+“updatedAt”: “2021-11-19 20:39:36”,
+“User”: {
+“id”: 1,
+“firstName”: “John”,
+“lastName”: “Smith”
+},
+},
+]}
+Error Response: Couldn’t find a Restaurant with the specified id
+Status Code: 404
+Headers:
+Content-Type: application/json
+Body:
+{
+}
 
 
+Error Response: Couldn’t find a Restaurant with the specified id
+Status Code: 404
+Headers:
+Content-Type: application/json
+Body:
+“Message”: “Restaurant couldn’t be found”<
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+“Reviews”: [
+{
+“Id”: 1,
+“userId”: 1,
+“restaurantId”: 1,
+“rating”: 5,
+“comment”: “The food was amazing!”,
+“reviewImage”: “image url”,
+“createdAt”: “2021-11-19 20:39:36”,
+“updatedAt”: “2021-11-19 20:39:36”,
+“User”: {
+“id”: 1,
+“firstName”: “John”,
+“lastName”: “Smith”
+},
+},
+“Restaurant”: {
+“id”: 1,
+“userId”: 2,
+"restaurauntName": "Apple Academy",
+"coverImage": "[www.photo.example](http://www.photo.example/)",
+"address": "123 Disney Lane",
+"city": "San Francisco",
+"state": "California",
+"zipcode": 10021,
+"country": "United States of America",
+"cuisineType": “Yummy”,
+“priceRange”: 3, 
+“phoneNumber”: 123456789,
+“openHours”: “10 am”,
+“closingHours” : “3pm”,
+"createdAt": "2021-11-19 20:39:36", 
+"updatedAt": "2021-11-19 20:39:36",
+}]
+}
+## Get all Reviews of the current user
+Returns all the reviews that belong to a spot specified by id
+Require Authentication: False
+Request
+Method: GET
+URL: /api/restaurants/:restaurantId/reviews
+Body: None
+Successful Response
+Status Code: 200
+Headers:
+Content-Type: application/json
+Body:
+{
+“Reviews”: [
+{
+“Id”: 1,
+“userId”: 1,
+“restaurantId”: 1,
+“rating”: 5,
+“comment”: “The food was amazing!”,
+“reviewImage”: “image url”,
+“createdAt”: “2021-11-19 20:39:36”,
+“updatedAt”: “2021-11-19 20:39:36”,
+“User”: {
+“id”: 1,
+“firstName”: “John”,
+“lastName”: “Smith”
+},
+},
+]}
