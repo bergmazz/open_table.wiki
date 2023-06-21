@@ -1,5 +1,5 @@
 
-![image](https://github.com/bergmazz/open_table/assets/106289871/4763ed51-9484-4e3c-ab1c-fb6d80095b7a)
+![image](https://github.com/bergmazz/open_table/assets/106289871/b4a41a2e-3544-418d-a97c-9698dced8f51)
 
 # Users
 | Column          | Type          |
@@ -38,6 +38,7 @@
 | phoneNumber     | integer       |
 | openHours       | varchar       |
 | closingHours    | varchar       |
+| capacity        | int           |
 | createdAt       | timestamp     |
 | updatedAt       | timestamp     |
 
