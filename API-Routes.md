@@ -185,11 +185,111 @@ Creates a new user, logs them in as the current user, and returns the current us
 
 
 
-## Restaurants
+# Restaurants
 
-### Get all Restaurants
+## Create a Restaurant
 
-Returns all the restaurants.
+Creates and returns a new restaurant.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/restaurants
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+	"restaurauntName": "Apple Academy",
+	"coverImage": "www.photo.example",
+	"address": "123 Disney Lane",
+	"city": "San Francisco",
+	"state": "California",
+	"zipcode": 10021,
+	"country": "United States of America",
+	"cuisineType": “Yummy”,
+	“priceRange”: 3, 
+	“phoneNumber”: 123456789,
+	“openHours”: “10 am”,
+	“closingHours” : “3pm”,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "ownerId": 1,
+          "restaurauntName": "Apple Academy",
+          "coverImage": "www.photo.example",
+          "address": "123 Disney Lane",
+          "city": "San Francisco",
+          "state": "California",
+          "zipcode": 10021,
+          "country": "United States of America",
+          "cuisineType": “Yummy”,
+          “priceRange”: 3, 
+          “phoneNumber”: 123456789,
+          “openHours”: “10 am”,
+          “closingHours” : “3pm”,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+	  "address": "Street address is required",
+	  "city": "City is required",
+	  "state": "State is required",
+	  "country": "Country is required",
+	  “zipcode”: “Zipcode is required”,
+	  "coverImage": "Must choose an image for your page",
+	  "restaurauntName": "Name must be less than 50 characters",
+	  "restaurauntName": “Name is required”,
+	  "priceRange": "Price range is required"
+	  "cuisineType": “Type of food is required”,
+	  "cuisineType": “Type of food must be from dropdown categories”,
+	  “openHours”: “Hours of operation required”,
+	  “closingHours” : “Closing cannot be before opening”,
+      }
+    }
+    ```
+
+
+
+* Error response: Couldn't find a Restaurant with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found",
+      "statusCode": 404
+    }
+    ```
+## Get all Restaurants
+Returns all the restaurants for users to read
 
 * Require Authentication: false
 * Request
@@ -209,18 +309,17 @@ Returns all the restaurants.
         {
           "id": 1,
           "ownerId": 1,
-          "restaurauntName": "Apple Academy",
-	 "coverImage": "www.photo.example",
+          "coverImage": "www.photo.example",
           "address": "123 Disney Lane",
           "city": "San Francisco",
           "state": "California",
-	 "zipcode": 10021,
+          "zipcode": 10021,
           "country": "United States of America",
           "cuisineType": “Yummy”,
-	“priceRange”: 3, 
-	“phoneNumber”: 123456789,
-	“openHours”: “10 am”,
-	“closingHours” : “3 pm”,
+          “priceRange”: 3, 
+          “phoneNumber”: 123456789,
+          “openHours”: “10 am”,
+          “closingHours” : “3 pm”,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
@@ -229,7 +328,7 @@ Returns all the restaurants.
     }
     ```
 
-### Get all Restaurants owned by the Current User
+## Get all Restaurants owned by the Current User
 
 Returns all the restaurants owned (created) by the current user.
 
@@ -253,17 +352,17 @@ Returns all the restaurants owned (created) by the current user.
           "id": 1,
           "ownerId": 1,
           "restaurauntName": "Apple Academy",
-	 "coverImage": "www.photo.example",
+          "coverImage": "www.photo.example",
           "address": "123 Disney Lane",
           "city": "San Francisco",
           "state": "California",
-	 "zipcode": 10021,
+          "zipcode": 10021,
           "country": "United States of America",
           "cuisineType": “Yummy”,
-	“priceRange”: 3, 
-	“phoneNumber”: 123456789,
-	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
+          “priceRange”: 3, 
+          “phoneNumber”: 123456789,
+          “openHours”: “10 am”,
+          “closingHours” : “3pm”,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
@@ -272,7 +371,7 @@ Returns all the restaurants owned (created) by the current user.
     }
     ```
 
-### Get details of a Restaurant from an id
+## Get details of a Restaurant from an id
 
 Returns the details of a restaurant specified by its id.
 
@@ -292,37 +391,36 @@ Returns the details of a restaurant specified by its id.
     {
           "id": 1,
           "ownerId": 1,
+          "Owner": {
+              "id": 1,
+              "firstName": "John",
+              "lastName": "Smith"
+          },
           "restaurauntName": "Apple Academy",
-	 "coverImage": "www.photo.example",
+          "coverImage": "www.photo.example",
           "address": "123 Disney Lane",
           "city": "San Francisco",
           "state": "California",
-	 "zipcode": 10021,
+          "zipcode": 10021,
           "country": "United States of America",
-          "cuisineType": “Yummy”,
-	“priceRange”: 3, 
-	“phoneNumber”: 123456789,
-	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
+          “priceRange”: 3, 
+          “phoneNumber”: 123456789,
+          “openHours”: “10 am”,
+          “closingHours” : “3 pm”,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-         "numReviews": 5,
-         "avgRating": 4.5,
-      "ReviewImages": [
-        {
-          "id": 1,
-          "url": "image url",
-        },
-        {
-          "id": 2,
-          "url": "image url",
-        }
-      ],
-      "Owner": {
-        "id": 1,
-        "firstName": "John",
-        "lastName": "Smith"
-      }
+          "avgRating": 4.5,
+          "numReviews": 5,
+          "ReviewImages": [
+              {
+                "id": 1,
+                "url": "image url",
+              },
+              {
+                "id": 2,
+                "url": "image url",
+              }
+          ],
     }
     ```
 
@@ -339,102 +437,6 @@ Returns the details of a restaurant specified by its id.
     }
     ```
 
-### Create a Restaurant
-
-Creates and returns a new restaurant.
-
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/restaurants
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
- 
-          "ownerId": 1,
-          "restaurauntName": "Apple Academy",
-	 "coverImage": "www.photo.example",
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-	 "zipcode": 10021,
-          "country": "United States of America",
-          "cuisineType": “Yummy”,
-	“priceRange”: 3, 
-	“phoneNumber”: 123456789,
-	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
-    }
-    ```
-
-* Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-          "id": 1,
-          "ownerId": 1,
-          "restaurauntName": "Apple Academy",
-	 "coverImage": "www.photo.example",
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-	 "zipcode": 10021,
-          "country": "United States of America",
-          "cuisineType": “Yummy”,
-	“priceRange”: 3, 
-	“phoneNumber”: 123456789,
-	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-   
-    }
-    ```
-
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-	“zipcode”: “zipcode is required”,
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price range is required"
-      }
-    }
-    ```
-
-
-
-* Error response: Couldn't find a Restaurant with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Restaurant couldn't be found",
-      "statusCode": 404
-    }
-    ```
 ### Delete a Restaurant
 
 Deletes an existing restaurant.
@@ -500,21 +502,21 @@ Return all the reservations that the current user has made.
           "restaurantId": 1,
           "Restaurant": {
              "id": 1,
-          "ownerId": 1,
-          "restaurauntName": "Apple Academy",
-	 "coverImage": "www.photo.example",
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-	 "zipcode": 10021,
-          "country": "United States of America",
-          "cuisineType": “Yummy”,
-	“priceRange”: 3, 
-	“phoneNumber”: 123456789,
-	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+             "ownerId": 1,
+             "restaurauntName": "Apple Academy",
+             "coverImage": "www.photo.example",
+             "address": "123 Disney Lane",
+             "city": "San Francisco",
+             "state": "California",
+             "zipcode": 10021,
+             "country": "United States of America",
+             "cuisineType": “Yummy”,
+             “priceRange”: 3, 
+             “phoneNumber”: 123456789,
+             “openHours”: “10 am”,
+             “closingHours” : “3pm”,
+             "createdAt": "2021-11-19 20:39:36",
+             "updatedAt": "2021-11-19 20:39:36",
                 },
           "userId": 2,
           "reservationTime": "2021-11-19 20:39:36",
@@ -572,17 +574,16 @@ Return all the reservations for a restaurant specified by id.
           "id": 1,
           "restaurantId": 1,
           "userId": 2,
-"User": {
-            "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
-	“phoneNumber”: 1234567891,
-
+            "User": {
+                  "id": 2,
+                  "firstName": "John",
+                  "lastName": "Smith"
+	          “phoneNumber”: 1234567891,
           },
-“numberOfPeople”: 3,
- "reservationTime": "2021-11-19 20:30:00",
-  	“status”: “confirmed”,
-	“notes”: “this is my birthday, please sing”,
+          “numberOfPeople”: 3,
+          "reservationTime": "2021-11-19 20:30:00",
+          “status”: “confirmed”,
+          “notes”: “this is my birthday, please sing”,
           "createdAt": "2021-11-19 20:30:36",
           "updatedAt": "2021-11-19 20:30:36"
         }
@@ -632,10 +633,10 @@ Create and return a new reservation from a restaurant specified by id.
 
     ```json
     {
-    "id": 1,
+          "id": 1,
           "restaurantId": 1,
           "userId": 2,
-“numberOfPeople”: 3,
+          “numberOfPeople”: 3,
  "reservationTime": "2021-11-19 20:30:00",
   	“status”: “confirmed”,
 	“notes”: “this is my birthday, please sing”,
@@ -683,6 +684,23 @@ Create and return a new reservation from a restaurant specified by id.
     ```json
     {
       "message": "Sorry, this restaurant is already booked to capacity  for the specified time- try a later time or another date.",
+      "statusCode": 403,
+      "errors": {
+        "reservationTime": "This  choice conflicts with existing reservations",
+        “numberOfPeople” : “This restaurant does not have enough seats at that time”
+      }
+    }
+    ```
+
+* Error response: Reservation duplicate
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Oops! Looks like you already made a reservation here at this time.",
       "statusCode": 403,
       "errors": {
         "reservationTime": "This  choice conflicts with existing reservations",
