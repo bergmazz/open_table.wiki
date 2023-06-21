@@ -44,8 +44,8 @@ All endpoints that require a current user to be logged in.
     "firstName": "John",
     "lastName": "Smith",
     "email": "john.smith@gmail.com",
-    "owner": "False"
-    "phoneNumber”: "111-111-1111"
+    "owner": "False",
+    "phoneNumber”: 1234567891
   }
 }
 ```
@@ -66,10 +66,11 @@ Logs in a current user with valid credentials and returns the current user's inf
 ```
 
 * Successful Response
-Status Code: 200
-Headers:
-Content-Type: application/json
-Body:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+        * Body:
+``` json
 {
   "user": {
       "id": 1,
@@ -77,23 +78,27 @@ Body:
     "lastName": "Smith",
     "email": "john.smith@gmail.com",
     "owner": "False"
-    "phoneNumber”: "111-111-1111"
+    "phoneNumber”: 1234567891
   }
 }
-Error Response: Invalid credentials
-Status Code: 401
-Headers:
-Content-Type: application/json
-Body:
+```
+* Error Response: Invalid credentials
+    * Status Code: 401
+    * Headers:
+        * Content-Type: application/json
+        * Body:
+``` json
 {
   "message": "Invalid credentials",
   "statusCode": 401
 }
-Error response: Body validation errors
-Status Code: 400
-Headers:
-Content-Type: application/json
-Body:
+```
+* Error response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+        * Body:
+``` json
 {
   "message": "Validation error",
   "statusCode": 400,
@@ -102,17 +107,19 @@ Body:
     "password": "Password is required"
   }
 }
+```
 
-
-Sign Up a User
+## Sign Up a User
 Creates a new user, logs them in as the current user, and returns the current user's information.
-Require Authentication: false
-Request
-Method: POST
-URL: /api/auth/signup
-Headers:
-Content-Type: application/json
-Body:
+* Require Authentication: false
+* Request
+    * Method: POST
+    * URL: /api/auth/signup
+    * Headers:
+        * Content-Type: application/json
+        * Body:
+
+``` json
 {
       "id": 1,
      "firstName": "John",
@@ -122,11 +129,13 @@ Body:
     "phoneNumber”: "111-111-1111"
 "password": "secret password"
 }
-Successful Response
-Status Code: 200
-Headers:
-Content-Type: application/json
-Body:
+```
+* Successful Response
+    * Status Code: 200
+    * Headers:
+       * Content-Type: application/json
+       * Body:
+``` json
 {
       "id": 1,
     "firstName": "John",
@@ -135,11 +144,14 @@ Body:
     "owner": "False"
     "phoneNumber”: "111-111-1111"
 }  
-Error response: User already exists with the specified email
-Status Code: 403
-Headers:
-Content-Type: application/json
-Body:
+```
+
+* Error response: User already exists with the specified email
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+        * Body:
+``` json
 {
   "message": "User already exists",
   "statusCode": 403,
@@ -148,11 +160,13 @@ Body:
   }
 }
 }
-Error response: Body validation errors
-Status Code: 400
-Headers:
-Content-Type: application/json
-Body:
+```
+* Error response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+        * Body:
+```json
 {
   "message": "Validation error",
   "statusCode": 400,
@@ -163,6 +177,7 @@ Body:
     "lastName": "Last Name is required"
   }
 }
+```
 
 
 
