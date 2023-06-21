@@ -1,6 +1,6 @@
 # Users
 ## All endpoints that require **authentication**
-All endpoints that require a current user to be logged in.
+Response for all endpoints that require a current user to be logged in
 * Request: endpoints that require authentication
     * Error Response: Require authentication
         * Status Code: 401
@@ -14,17 +14,19 @@ All endpoints that require a current user to be logged in.
 }
 ```
 ## All endpoints that require proper **authorization**
- All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
+Response for all endpoints that require authentication _and_ the current user does not have the correct role(s) or permission(s).
 * Request: endpoints that require proper authorization
     * Error Response: Require proper authorization
         * Status Code: 403
         * Headers:
             * Content-Type: application/json
             * Body:
+ ```json
 {
   "message": "Forbidden",
   "statusCode": 403
 }
+```
 ## Get the Current User
  Returns the information about the current user that is logged in.
 * Require Authentication: true
@@ -77,7 +79,7 @@ Logs in a current user with valid credentials and returns the current user's inf
     "firstName": "John",
     "lastName": "Smith",
     "email": "john.smith@gmail.com",
-    "owner": "False"
+    "owner": "False",
     "phoneNumber”: 1234567891
   }
 }
@@ -122,12 +124,12 @@ Creates a new user, logs them in as the current user, and returns the current us
 ``` json
 {
       "id": 1,
-     "firstName": "John",
-    "lastName": "Smith",
-    "email": "john.smith@gmail.com",
-    "owner": "False"
-    "phoneNumber”: "111-111-1111"
-"password": "secret password"
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "owner": "False",
+      "phoneNumber”: 1234567891,
+      "password": "secret password"
 }
 ```
 * Successful Response
@@ -137,16 +139,16 @@ Creates a new user, logs them in as the current user, and returns the current us
        * Body:
 ``` json
 {
-      "id": 1,
+    "id": 1,
     "firstName": "John",
     "lastName": "Smith",
     "email": "john.smith@gmail.com",
     "owner": "False"
-    "phoneNumber”: "111-111-1111"
+    "phoneNumber”: 1234567891,
 }  
 ```
 
-* Error response: User already exists with the specified email
+* Error response: User already exists with the specified email or phone number
     * Status Code: 403
     * Headers:
         * Content-Type: application/json
@@ -157,8 +159,8 @@ Creates a new user, logs them in as the current user, and returns the current us
   "statusCode": 403,
   "errors": {
     "email": "User with that email already exists"
+    "phoneNumber": "User with that number already exists"
   }
-}
 }
 ```
 * Error response: Body validation errors
@@ -218,7 +220,7 @@ Returns all the restaurants.
 	“priceRange”: 3, 
 	“phoneNumber”: 123456789,
 	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
+	“closingHours” : “3 pm”,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
