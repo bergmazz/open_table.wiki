@@ -895,7 +895,7 @@ restaurantId: 1
     “Message”: “Restarant already exists in user’s list of favorites”
     “statusCode”: 409
   }
-
+```
 ## Get User’s Favorites 
 Returns a list of the user’s favorite restaurants
 * Require Authentication: True
