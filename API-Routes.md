@@ -32,7 +32,7 @@ Response for all endpoints that require authentication _and_ the current user do
 * Require Authentication: true
 * Request
     * Method: GET
-    * URL: /api/users/<int:id>
+    * URL: /api/user/:userId
     * Body: none
 * Successful Response
     * Status Code: 200
@@ -47,7 +47,7 @@ Response for all endpoints that require authentication _and_ the current user do
     "lastName": "Smith",
     "email": "john.smith@gmail.com",
     "owner": "False",
-    "phoneNumber”: 1234567891
+    "phoneNumber": 1234567891
   }
 }
 ```
@@ -80,7 +80,7 @@ Logs in a current user with valid credentials and returns the current user's inf
     "lastName": "Smith",
     "email": "john.smith@gmail.com",
     "owner": "False",
-    "phoneNumber”: 1234567891
+    "phoneNumber": 1234567891
   }
 }
 ```
@@ -128,7 +128,7 @@ Creates a new user, logs them in as the current user, and returns the current us
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "owner": "False",
-      "phoneNumber”: 1234567891,
+      "phoneNumber": 1234567891,
       "password": "secret password"
 }
 ```
@@ -901,7 +901,7 @@ Returns a list of the user’s favorite restaurants
 * Require Authentication: True
 * Request
   * Method: GET
-  * URL: /api/users/:userId/favorites
+  * URL: /api/user/:userId/favorites
   * Body: none
 * Successful Response
   * Status Code: 200
