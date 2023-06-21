@@ -265,7 +265,7 @@ Creates and returns a new restaurant.
 	  "coverImage": "Must choose an image for your page",
 	  "restaurauntName": "Name must be less than 50 characters",
 	  "restaurauntName": “Name is required”,
-	  "priceRange": "Price range is required"
+	  "priceRange": "Price range is required",
 	  "cuisineType": “Type of food is required”,
 	  "cuisineType": “Type of food must be from dropdown categories”,
 	  “openHours”: “Hours of operation required”,
