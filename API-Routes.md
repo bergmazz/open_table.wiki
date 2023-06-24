@@ -27,8 +27,8 @@ Response for all endpoints that require authentication _and_ the current user do
   "statusCode": 403
 }
 ```
-## Get the Current User
- Returns the information about the current user that is logged in.
+## Get User by :id 
+Returns the information about the user that is searched for.
 * Require Authentication: true
 * Request
     * Method: GET
