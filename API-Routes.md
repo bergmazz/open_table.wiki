@@ -1092,38 +1092,6 @@ Returns all the reviews that belong to a restaurant specified by id
 {“Message”: “Restaurant couldn’t be found”}
 ```
 
-## Get all Reviews of the current user
-Returns all the reviews that belong to a spot specified by id
-* Require Authentication: False
-* Request
-  * Method: GET
-  * URL: /api/restaurants/:restaurantId/reviews
-  * Body: None
-*Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body: 
-```json
-{
-“Reviews”: [
-{
-“Id”: 1,
-“userId”: 1,
-“restaurantId”: 1,
-“rating”: 5,
-“comment”: “The food was amazing!”,
-“reviewImage”: “image url”,
-“createdAt”: “2021-11-19 20:39:36”,
-“updatedAt”: “2021-11-19 20:39:36”,
-“User”: {
-“id”: 1,
-“firstName”: “John”,
-“lastName”: “Smith”
-},
-},
-]}
-```
 ## Edit a review
 Update and return an existing review
 * Require Authentication: True
