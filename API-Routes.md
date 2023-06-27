@@ -1135,7 +1135,7 @@ Update and return an existing review
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: PUT
-  * URL: api/reviews/:reviewId
+  * URL: api/restaurants/<int:restaurant_id>/reviews/<int:review_id>
   * Headers:
     * Content-Type: application/json
   * Body: 
