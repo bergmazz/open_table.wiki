@@ -1073,11 +1073,6 @@ Returns all the reviews that belong to a restaurant specified by id
     “reviewImage”: “image url”,
     “createdAt”: “2021-11-19 20:39:36”,
     “updatedAt”: “2021-11-19 20:39:36”,
-    “User”: {
-       “id”: 1,
-       “firstName”: “John”,
-       “lastName”: “Smith”
-      },
     }]
 }
 ```
@@ -1195,7 +1190,7 @@ Delete an existing review
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/reviews/:reviewId
+  * URL: /api/restaurants/:restaurantId/reviews/:reviewId
   * Body: None
 * Successful Response
   * Status Code: 200
