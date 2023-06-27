@@ -212,7 +212,7 @@ Creates and returns a new restaurant.
 	“priceRange”: 3, 
 	“phoneNumber”: 123456789,
 	“openHours”: “10 am”,
-	“closingHours” : “3pm”,
+	“closingHours” : “3pm"
     }
     ```
 
@@ -240,6 +240,11 @@ Creates and returns a new restaurant.
           “closingHours” : “3pm”,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
+   "nextThreeAvailableSlots": [
+            "21:30:00",
+            "22:00:00",
+            "17:00:00"
+        ],
     }
     ```
 
@@ -323,6 +328,11 @@ Returns all the restaurants for users to read
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
+   "nextThreeAvailableSlots": [
+            "21:30:00",
+            "22:00:00",
+            "17:00:00"
+        ],
         }
       ]
     }
