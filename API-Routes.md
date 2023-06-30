@@ -544,7 +544,7 @@ Return all the reservations for a restaurant specified by id.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/restaurant/:restaurantId/
+  * URL: /api/restaurant/:restaurantId/reservations
   * Body: none
 
 * Successful Response: If you ARE NOT the owner of the restaurant.
