@@ -622,7 +622,7 @@ Create and return a new reservation from a restaurant specified by id.
 * Require proper authorization: Restaurant must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/restaurant/:restaurantId/
+  * URL: /api/restaurant/:restaurantId/reservations
 
   * Body:
 
