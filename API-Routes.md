@@ -726,7 +726,7 @@ Update and return an existing reservation.
 * Require proper authorization: Reservation must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/restaurant/:restaurantId/
+  * URL: /api/restaurant/:restaurantId/reservations/:reservationId
   * Headers:
     * Content-Type: application/json
   * Body:
